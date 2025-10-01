@@ -4,7 +4,6 @@ import type {
   DownloadResponseDto,
   ShareLinkDto,
   FileListDto,
-  FileMetadata,
 } from '@fileshare/shared-types';
 
 export class FileShareApiClient {
@@ -35,11 +34,13 @@ export class FileShareApiClient {
   }
 
   async uploadFile(
-    file: File,
+    file: any,
     onProgress?: (progress: number) => void,
   ): Promise<UploadResponseDto> {
-    const formData = new FormData();
-    formData.append('file', file);
+    const formData = typeof FormData !== 'undefined' ? new FormData() : null;
+    if (formData) {
+      formData.append('file', file);
+    }
 
     const response = await this.uploadClient.post<UploadResponseDto>('/upload', formData, {
       headers: {
@@ -56,12 +57,12 @@ export class FileShareApiClient {
     return response.data;
   }
 
-  async downloadFile(fileId: string): Promise<Blob> {
+  async downloadFile(fileId: string): Promise<any> {
     const response = await this.downloadClient.get(`/download/${fileId}`);
     return response.data;
   }
 
-  async downloadByShareToken(shareToken: string): Promise<Blob> {
+  async downloadByShareToken(shareToken: string): Promise<any> {
     const response = await this.downloadClient.get(`/download/share/${shareToken}`);
     return response.data;
   }

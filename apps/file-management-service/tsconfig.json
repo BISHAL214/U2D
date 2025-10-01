@@ -2,10 +2,10 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "baseUrl": "./",
+    "baseUrl": ".",
     "paths": {
-      "@fileshare/shared-types": ["../../packages/shared-types/src"],
-      "@fileshare/shared-utils": ["../../packages/shared-utils/src"]
+      "@fileshare/shared-types": ["../../packages/shared-types/dist"],
+      "@fileshare/shared-utils": ["../../packages/shared-utils/dist"]
     },
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true

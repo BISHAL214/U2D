@@ -1,4 +1,4 @@
-import { Injectable, Inject, NotFoundException } from '@nestjs/common';
+import { Injectable, Inject } from '@nestjs/common';
 import { IStorageProvider } from '../storage/storage.interface';
 import { DatabaseService } from '../database/database.service';
 import { NotFoundError } from '@fileshare/shared-utils';

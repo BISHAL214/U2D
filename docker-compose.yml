@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  upload-service:
+    build:
+      context: .
+      dockerfile: apps/upload-service/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - UPLOAD_SERVICE_PORT=3001
+      - DB_PATH=/app/data/fileshare.db
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+    networks:
+      - fileshare-network
+
+  download-service:
+    build:
+      context: .
+      dockerfile: apps/download-service/Dockerfile
+    ports:
+      - "3002:3002"
+    environment:
+      - DOWNLOAD_SERVICE_PORT=3002
+      - DB_PATH=/app/data/fileshare.db
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+    networks:
+      - fileshare-network
+    depends_on:
+      - upload-service
+
+  file-management-service:
+    build:
+      context: .
+      dockerfile: apps/file-management-service/Dockerfile
+    ports:
+      - "3003:3003"
+    environment:
+      - FILE_MANAGEMENT_PORT=3003
+      - DB_PATH=/app/data/fileshare.db
+      - UPLOAD_DIR=/app/uploads
+      - DOWNLOAD_SERVICE_URL=http://download-service:3002
+    volumes:
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+    networks:
+      - fileshare-network
+    depends_on:
+      - upload-service
+      - download-service
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - NEXT_PUBLIC_UPLOAD_SERVICE_URL=http://localhost:3001
+      - NEXT_PUBLIC_DOWNLOAD_SERVICE_URL=http://localhost:3002
+      - NEXT_PUBLIC_FILE_MANAGEMENT_URL=http://localhost:3003
+    networks:
+      - fileshare-network
+    depends_on:
+      - upload-service
+      - download-service
+      - file-management-service
+
+networks:
+  fileshare-network:
+    driver: bridge
+
+volumes:
+  uploads:
+  data:

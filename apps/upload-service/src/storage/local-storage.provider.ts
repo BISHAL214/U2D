@@ -26,8 +26,8 @@ export class LocalStorageProvider implements IStorageProvider {
       const filePath = path.join(this.uploadDir, fileName);
       await fs.writeFile(filePath, fileBuffer);
       return filePath;
-    } catch (error) {
-      throw new StorageError(`Failed to save file: ${error.message}`);
+    } catch (error: any) {
+      throw new StorageError(`Failed to save file: ${error?.message || 'Unknown error'}`);
     }
   }
 
@@ -35,8 +35,8 @@ export class LocalStorageProvider implements IStorageProvider {
     try {
       const filePath = path.join(this.uploadDir, fileName);
       return await fs.readFile(filePath);
-    } catch (error) {
-      throw new StorageError(`Failed to read file: ${error.message}`);
+    } catch (error: any) {
+      throw new StorageError(`Failed to read file: ${error?.message || 'Unknown error'}`);
     }
   }
 
@@ -44,8 +44,8 @@ export class LocalStorageProvider implements IStorageProvider {
     try {
       const filePath = path.join(this.uploadDir, fileName);
       await fs.unlink(filePath);
-    } catch (error) {
-      throw new StorageError(`Failed to delete file: ${error.message}`);
+    } catch (error: any) {
+      throw new StorageError(`Failed to delete file: ${error?.message || 'Unknown error'}`);
     }
   }
 
